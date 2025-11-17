@@ -1,0 +1,302 @@
+[
+  {
+    "image_path": "dataset/good/good1.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good10.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good11.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good12.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good13.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good14.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good15.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good16.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good17.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good18.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good19.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good2.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good20.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good21.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good22.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good23.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good24.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good25.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good26.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good27.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good28.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good29.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good3.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good30.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good31.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good32.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good33.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good34.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good35.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good36.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good4.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good5.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good6.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good7.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good8.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/good/good9.jpg",
+    "label": "good"
+  },
+  {
+    "image_path": "dataset/Bad_low/low1.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low10.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low11.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low12.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low13.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low14.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low15.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low16.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low17.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low18.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low19.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low2.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low20.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low21.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low22.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low23.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low24.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low3.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low4.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low5.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low6.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low7.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low8.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_low/low9.jpg",
+    "label": "Bad_low"
+  },
+  {
+    "image_path": "dataset/Bad_high/high1.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high10.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high11.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high12.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high13.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high14.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high15.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high2.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high3.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high4.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high5.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high6.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high7.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high8.jpg",
+    "label": "Bad_high"
+  },
+  {
+    "image_path": "dataset/Bad_high/high9.jpg",
+    "label": "Bad_high"
+  }
+]
