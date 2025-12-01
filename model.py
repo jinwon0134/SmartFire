@@ -1,77 +1,114 @@
-# train_classifier.py
-import json
-import cv2
-import numpy as np
-from sklearn.model_selection import train_test_split
-import tensorflow as tf
-from tensorflow.keras import layers, models
+import keras
+from keras import layers
+from keras import models
+from keras import optimizers
+from keras import applications
 
-LABEL_JSON = "labels.json"
-IMG_SIZE = 224
+# -----------------------------
+# 설정
+# -----------------------------
+DATASET_DIR = "dataset"   # good / Bad_low / Bad_high 로 나눠진 폴더
 BATCH_SIZE = 16
-EPOCHS = 10
+IMG_SIZE = (224, 224)
+EPOCHS = 20
+LR = 0.0001
 
-# 1) 라벨 JSON 불러오기
-with open(LABEL_JSON, "r", encoding="utf-8") as f:
-    data_list = json.load(f)
-
-image_paths = []
-labels = []
-
-label_to_idx = {"good": 0, "Bad_low": 1, "Bad_high": 2}
-
-for item in data_list:
-    image_paths.append(item["image_path"])
-    labels.append(label_to_idx[item["label"]])
-
-# 2) 이미지 로딩 함수
-def load_image(path):
-    img = cv2.imread(path)
-    img = cv2.resize(img, (IMG_SIZE, IMG_SIZE))
-    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-    return img / 255.0
-
-# 3) 전체 이미지 배열 만들기
-images = np.array([load_image(p) for p in image_paths])
-labels = np.array(labels)
-
-# 4) Train/Test split
-X_train, X_test, y_train, y_test = train_test_split(
-    images, labels, test_size=0.2, random_state=42
+# -----------------------------
+# 데이터 로딩
+# -----------------------------
+train_data = keras.utils.image_dataset_from_directory(
+    DATASET_DIR,
+    validation_split=0.2,
+    subset="training",
+    seed=42,
+    image_size=IMG_SIZE,
+    batch_size=BATCH_SIZE
 )
 
-# 5) 모델 구성 (MobileNetV2 Transfer Learning)
-base_model = tf.keras.applications.MobileNetV2(
-    input_shape=(IMG_SIZE, IMG_SIZE, 3),
-    include_top=False,
-    weights='imagenet'
+val_data = keras.utils.image_dataset_from_directory(
+    DATASET_DIR,
+    validation_split=0.2,
+    subset="validation",
+    seed=42,
+    image_size=IMG_SIZE,
+    batch_size=BATCH_SIZE
 )
-base_model.trainable = False  # Feature extractor로만 사용
 
-model = models.Sequential([
-    base_model,
-    layers.GlobalAveragePooling2D(),
-    layers.Dense(128, activation="relu"),
-    layers.Dense(3, activation="softmax")  # good / Bad_low / Bad_high
+# 클래스 매핑 확인
+print("클래스:", train_data.class_names)  
+# ['Bad_high', 'Bad_low', 'good'] 이런 식으로 자동 지정됨
+
+# -----------------------------
+# 데이터 전처리 + 증강
+# -----------------------------
+data_augmentation = keras.Sequential([
+    layers.RandomFlip("horizontal"),
+    layers.RandomRotation(0.05),
+    layers.RandomZoom(0.1),
+    layers.RandomBrightness(0.15)
 ])
 
+normalization_layer = layers.Rescaling(1./255)
+
+train_data = train_data.map(lambda x, y: (normalization_layer(data_augmentation(x)), y))
+val_data = val_data.map(lambda x, y: (normalization_layer(x), y))
+
+
+# -----------------------------
+# 모델 구성 (MobileNetV2)
+# -----------------------------
+base_model = applications.MobileNetV2(
+    include_top=False,
+    weights="imagenet",
+    input_shape=(224, 224, 3)
+)
+
+base_model.trainable = False   # 1단계: feature extractor
+
+inputs = layers.Input(shape=(224, 224, 3))
+x = base_model(inputs, training=False)
+x = layers.GlobalAveragePooling2D()(x)
+x = layers.Dropout(0.3)(x)
+outputs = layers.Dense(3, activation="softmax")(x)
+
+model = models.Model(inputs, outputs)
+
 model.compile(
-    optimizer="adam",
+    optimizer=optimizers.Adam(LR),
     loss="sparse_categorical_crossentropy",
     metrics=["accuracy"]
 )
 
 model.summary()
 
-# 6) 모델 학습
+# -----------------------------
+# 1단계 학습
+# -----------------------------
 history = model.fit(
-    X_train, y_train,
-    validation_data=(X_test, y_test),
-    epochs=EPOCHS,
-    batch_size=BATCH_SIZE
+    train_data,
+    validation_data=val_data,
+    epochs=EPOCHS
 )
 
-# 7) 모델 저장
-model.save("smoking_zone_classifier.h5")
+# -----------------------------
+# Fine-tuning (2단계)
+# -----------------------------
+base_model.trainable = True
 
-print("\n🎉 학습 완료! 모델 저장됨 → smoking_zone_classifier.h5")
+model.compile(
+    optimizer=optimizers.Adam(1e-5),
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+history_finetune = model.fit(
+    train_data,
+    validation_data=val_data,
+    epochs=5
+)
+
+# -----------------------------
+# 모델 저장
+# -----------------------------
+model.save("pressure_model.keras", save_format="keras")
+print("🎯 모델 저장 완료 → pressure_model.keras")
